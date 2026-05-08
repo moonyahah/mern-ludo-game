@@ -1,0 +1,144 @@
+/*
+  LudoBoard.css
+
+  Controls the token overlay styles (the board background itself is an SVG image).
+
+  Key ideas:
+  - Tokens are absolutely positioned on top of the SVG using percent-based coordinates.
+  - When multiple tokens share a square, LudoBoard.tsx sets CSS vars `--stack-x` / `--stack-y`
+    to offset them slightly so they remain visible.
+*/
+
+.boardWrap {
+  width: 100%;
+}
+
+.boardGrid {
+  width: min(720px, 100%);
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  padding: 10px;
+  border-radius: 14px;
+  border: 2px solid rgba(165, 180, 252, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+  position: relative;
+  overflow: hidden;
+}
+
+.boardImg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  pointer-events: none;
+}
+
+.trackIndex {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  font-size: 10px;
+  line-height: 1;
+  padding: 2px 4px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.55);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  pointer-events: none;
+}
+
+.trackIndex-safe {
+  background: rgba(239, 68, 68, 0.85);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.token {
+  z-index: 5;
+  position: absolute;
+  width: 5.6%;
+  height: 5.6%;
+  transform: translate(calc(-50% + var(--stack-x, 0px)), calc(-50% + var(--stack-y, 0px)));
+  border-radius: 999px;
+  border: 2px solid rgba(2, 6, 23, 0.5);
+  padding: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.05);
+  transition: left 180ms ease, top 180ms ease, transform 180ms ease;
+}
+
+.pawn {
+  width: 70%;
+  height: 70%;
+  position: relative;
+  display: block;
+}
+
+.pawn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  border-radius: 999px 999px 14px 14px;
+  clip-path: polygon(
+    50% 6%,
+    66% 18%,
+    73% 34%,
+    73% 52%,
+    84% 62%,
+    84% 78%,
+    16% 78%,
+    16% 62%,
+    27% 52%,
+    27% 34%,
+    34% 18%
+  );
+}
+
+.pawn::after {
+  content: "";
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  bottom: 6%;
+  height: 16%;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 999px;
+}
+
+.token-red {
+  background: rgba(239, 68, 68, 0.92);
+  color: white;
+}
+.token-blue {
+  background: rgba(59, 130, 246, 0.92);
+  color: white;
+}
+.token-green {
+  background: rgba(34, 197, 94, 0.92);
+  color: white;
+}
+.token-yellow {
+  background: rgba(250, 204, 21, 0.92);
+  color: rgba(2, 6, 23, 0.95);
+}
+
+.token-clickable {
+  cursor: pointer;
+  box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.25);
+  outline: none;
+}
+
+.token:disabled {
+  cursor: default;
+  opacity: 0.95;
+}
+
+.boardHint {
+  margin-top: 10px;
+  color: rgba(233, 236, 255, 0.75);
+  font-size: 12px;
+  text-align: center;
+}

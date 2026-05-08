@@ -1,0 +1,166 @@
+.page-title {
+  margin: 0;
+  font-size: 28px;
+}
+
+.page-subtitle {
+  margin: 8px 0 18px;
+  color: rgba(233, 236, 255, 0.75);
+  max-width: 70ch;
+}
+
+.panel {
+  border-radius: 18px;
+  padding: 18px;
+  border: 1px solid rgba(165, 180, 252, 0.16);
+  background: rgba(10, 13, 27, 0.65);
+  backdrop-filter: blur(10px);
+}
+
+.panel-title {
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+}
+
+.card {
+  text-decoration: none;
+  border-radius: 18px;
+  padding: 16px;
+  border: 1px solid rgba(165, 180, 252, 0.16);
+  background: rgba(11, 16, 32, 0.55);
+  transition: transform 120ms ease, border-color 120ms ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(56, 189, 248, 0.35);
+}
+
+.card-title {
+  font-weight: 900;
+  font-size: 16px;
+}
+
+.card-body {
+  margin-top: 8px;
+  color: rgba(233, 236, 255, 0.72);
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.list-row {
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(11, 16, 32, 0.55);
+  border: 1px solid rgba(165, 180, 252, 0.12);
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.btn {
+  border: 1px solid rgba(165, 180, 252, 0.18);
+  background: rgba(11, 16, 32, 0.75);
+  color: #e9ecff;
+  border-radius: 12px;
+  padding: 10px 12px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  border-color: rgba(165, 180, 252, 0.28);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 1), rgba(165, 180, 252, 1));
+  color: #0b1020;
+  border-color: transparent;
+  font-weight: 800;
+}
+
+.btn-primary:hover {
+  filter: brightness(1.03);
+}
+
+.hint {
+  margin: 12px 0 0;
+  color: rgba(233, 236, 255, 0.7);
+  font-size: 13px;
+}
+
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+    "Courier New", monospace;
+  font-size: 0.95em;
+}
+
+.table {
+  display: grid;
+  gap: 8px;
+}
+
+.table-row {
+  display: grid;
+  grid-template-columns: 60px 1fr 120px 120px;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(11, 16, 32, 0.55);
+  border: 1px solid rgba(165, 180, 252, 0.12);
+}
+
+.table-head {
+  font-weight: 900;
+  background: rgba(165, 180, 252, 0.12);
+}
+
+.form {
+  display: grid;
+  gap: 12px;
+  max-width: 560px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  color: rgba(233, 236, 255, 0.85);
+}
+
+.input {
+  border-radius: 12px;
+  border: 1px solid rgba(165, 180, 252, 0.18);
+  background: rgba(11, 16, 32, 0.9);
+  padding: 10px 12px;
+  color: #e9ecff;
+  outline: none;
+}
+
+.input:focus {
+  border-color: rgba(56, 189, 248, 0.5);
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.12);
+}
+

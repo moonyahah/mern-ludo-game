@@ -1,0 +1,99 @@
+.game-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.game-grid {
+  display: grid;
+  grid-template-columns: 280px 1fr 320px;
+  gap: 14px;
+}
+
+.game-panel {
+  border-radius: 18px;
+  padding: 14px;
+  border: 1px solid rgba(165, 180, 252, 0.16);
+  background: rgba(10, 13, 27, 0.65);
+  backdrop-filter: blur(10px);
+  min-height: 420px;
+}
+
+.game-board {
+  border-radius: 18px;
+  padding: 14px;
+  border: 1px solid rgba(165, 180, 252, 0.16);
+  background: rgba(10, 13, 27, 0.35);
+  display: grid;
+  place-items: center;
+  min-height: 420px;
+}
+
+.board-placeholder {
+  color: rgba(233, 236, 255, 0.75);
+  text-align: center;
+  max-width: 48ch;
+  line-height: 1.4;
+}
+
+/* Dice UI moved to `client/vite-project/src/components/Dice.tsx`. */
+
+.chat-box {
+  border-radius: 14px;
+  border: 1px solid rgba(165, 180, 252, 0.12);
+  background: rgba(11, 16, 32, 0.55);
+  padding: 10px;
+  height: 290px;
+  overflow: auto;
+}
+
+.chat-line {
+  font-size: 13px;
+  padding: 6px 6px;
+  border-radius: 10px;
+}
+
+.chat-system {
+  color: rgba(233, 236, 255, 0.7);
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  z-index: 50;
+}
+
+.overlay-card {
+  width: min(640px, 100%);
+  border-radius: 18px;
+  padding: 18px;
+  border: 1px solid rgba(165, 180, 252, 0.16);
+  background: rgba(10, 13, 27, 0.85);
+  backdrop-filter: blur(10px);
+}
+
+.overlay-title {
+  margin: 0;
+}
+
+.overlay-subtitle {
+  margin-top: 6px;
+  color: rgba(233, 236, 255, 0.72);
+}
+
+@media (max-width: 980px) {
+  .game-grid {
+    grid-template-columns: 1fr;
+  }
+  .game-panel,
+  .game-board {
+    min-height: 240px;
+  }
+}
